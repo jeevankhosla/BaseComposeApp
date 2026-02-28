@@ -8,4 +8,10 @@ sealed interface Destinations {
     
     @Serializable
     data class Detail(val itemId: Int) : Destinations
+
+    @Serializable
+    data object Login : Destinations
+
+    @Serializable
+    data object Register : Destinations
 }

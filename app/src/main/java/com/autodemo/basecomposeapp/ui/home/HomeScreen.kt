@@ -35,6 +35,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.autodemo.basecomposeapp.core.components.BaseAppBar
 import com.autodemo.basecomposeapp.core.permissions.AppPermission
 import com.autodemo.basecomposeapp.core.permissions.rememberPermissionState
 import com.autodemo.basecomposeapp.core.ui.UiState
@@ -206,13 +207,14 @@ fun HomeScreenPreview() {
     val state: HomeState = HomeState(uiState = UiState.Success, data)
     Scaffold(
         topBar = {
-            TopAppBar(title = {
+            BaseAppBar("Home")
+            /*TopAppBar(title = {
                 Text(
                     text = "Home",
                     style = MaterialTheme.typography.displaySmall,
                     modifier = Modifier.padding(dimens.small1)
                 )
-            })
+            })*/
         }
     ) { paddingValues ->
         Box(
