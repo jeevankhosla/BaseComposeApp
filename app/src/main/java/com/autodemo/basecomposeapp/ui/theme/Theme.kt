@@ -1,8 +1,14 @@
 package com.autodemo.basecomposeapp.ui.theme
 
+import android.R.attr.statusBarColor
 import android.app.Activity
 import android.os.Build
+import android.util.Log
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -13,11 +19,17 @@ import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.material3.windowsizeclass.calculateWindowSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import com.autodemo.basecomposeapp.core.components.SystemUiController
 
 private val DarkColorScheme = darkColorScheme(
     primary = primaryDark,
@@ -55,6 +67,9 @@ fun BaseComposeAppTheme(
     val view = LocalView.current
     val config = LocalConfiguration.current
 
+    val isEdgeToEdgeSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+
+    Log.d("isEdgeToEdgeSupported", "BaseComposeAppTheme: $isEdgeToEdgeSupported ")
     val windowSize = if (context is Activity)
         calculateWindowSizeClass(context)
     else null
@@ -67,13 +82,24 @@ fun BaseComposeAppTheme(
         darkTheme -> DarkColorScheme
         else -> LightColorScheme
     }
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as Activity).window
 
-    SideEffect {
-        if (context is Activity) {
-            context.window.statusBarColor = colorScheme.background.toArgb()
+            // To make it truly edge-to-edge natively on Compose
+            window.statusBarColor = Color.Transparent.toArgb()
+            window.navigationBarColor = Color.Transparent.toArgb()
+
+            // Allow drawing under the system bars (Edge-to-Edge configuration)
+            WindowCompat.setDecorFitsSystemWindows(window, false)
+
+            // Adjust icons appearance to be readable depending on the theme
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !darkTheme
+                isAppearanceLightNavigationBars = !darkTheme
+            }
         }
     }
-
     val (typography, dimensions) = when (windowSize?.widthSizeClass) {
         WindowWidthSizeClass.Compact -> {
             if (config.screenWidthDp <= 360)

@@ -27,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.autodemo.basecomposeapp.core.ui.UiState
-import com.autodemo.basecomposeapp.core.ui.sdp
 import androidx.navigation.NavController
 import com.autodemo.basecomposeapp.ui.theme.BaseComposeAppTheme
 
@@ -59,7 +58,7 @@ fun RegisterContent(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.sdp),
+                .padding(16.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -68,7 +67,7 @@ fun RegisterContent(
                 style = MaterialTheme.typography.headlineMedium
             )
             
-            Spacer(modifier = Modifier.height(32.sdp))
+            Spacer(modifier = Modifier.height(32.dp))
 
             OutlinedTextField(
                 value = state.name,
@@ -78,7 +77,7 @@ fun RegisterContent(
                 singleLine = true
             )
 
-            Spacer(modifier = Modifier.height(16.sdp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             OutlinedTextField(
                 value = state.email,
@@ -88,7 +87,7 @@ fun RegisterContent(
                 singleLine = true
             )
 
-            Spacer(modifier = Modifier.height(16.sdp))
+            Spacer(modifier = Modifier.height(16.dp))
 
             OutlinedTextField(
                 value = state.password,
@@ -99,7 +98,7 @@ fun RegisterContent(
                  visualTransformation = PasswordVisualTransformation()
             )
 
-            Spacer(modifier = Modifier.height(24.sdp))
+            Spacer(modifier = Modifier.height(24.dp))
 
             if (state.uiState is UiState.Loading) {
                 CircularProgressIndicator()
@@ -112,7 +111,7 @@ fun RegisterContent(
                 }
             }
             
-            Spacer(modifier = Modifier.height(16.sdp)) // Changed dp to sdp
+            Spacer(modifier = Modifier.height(16.dp)) // Changed dp to sdp
             
             TextButton(onClick = { 
                 onEvent(RegisterEvent.OnLoginClick)
@@ -122,7 +121,7 @@ fun RegisterContent(
             }
 
             if (state.uiState is UiState.Error) {
-                Spacer(modifier = Modifier.height(16.sdp))
+                Spacer(modifier = Modifier.height(16.dp))
                 Text(
                     text = (state.uiState as UiState.Error).message,
                     color = MaterialTheme.colorScheme.error

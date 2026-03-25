@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">BaseComposeApp</string>
+    <string name="the_tolet">The Tolet</string>
+    <string name="find_your_house">Find Your House</string>
 </resources>
