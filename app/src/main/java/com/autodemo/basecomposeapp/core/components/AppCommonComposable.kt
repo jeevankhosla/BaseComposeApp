@@ -394,15 +394,15 @@ fun BaseScreen(
         }
     }
 }
-
-@PreviewScreenSizes
 @PreviewLightDark
+@PreviewScreenSizes
 @Preview(showBackground = true)
 @Composable
 fun AppTextPreview() {
     BaseComposeAppTheme {
         Column() {
-            HeaderText(text = "Hello, AppText!")
+            HeaderText(text = "Hello, AppText!", color = Color(0xFF5F6368))
+            HeaderText(text = "Hello, AppText!", color = Color(0xFF9AA0A6))
             TitleText(text = "Hello, AppText!")
             BodyText(text = "Hello, AppText!")
             SubText(text = "Hello, AppText!")
